@@ -579,6 +579,29 @@ in the texture's size and hash, as `hud_256x64_0123456789abcdef.png`. The menu's
 uses to `textures/dump` under those names, and the log says which ones are 2D. Cube and volume textures and linear ones can't be
 replaced.
 
+### Mods
+
+The game's models, textures, animations and data (moves and combos, reactions, items, levels) are in the disc's `pak/*.pak`
+files. A mod replaces any of them without changing the disc: put it in its own folder under `mods` in the data folder
+(beside `settings.toml`; `recompdata/mods` with RecompLauncher), and its files are read in place of the game's when the game
+starts.
+
+1. Unpack the disc: `python3 tools/hellmouth_pak.py extract-iso <disc.iso> unpacked` writes every resource, once, by its path in
+   the paks, with `index.csv` saying which paks have it. Textures in a `.mtx` are written one file each, as
+   `halls_classrm.mtx/hsw04`. Where the paks hold different bytes for one path (mostly smaller textures for some levels), the others
+   are under `unpacked/_variants/<pak>/`.
+2. Copy the files to change into your mod at the same paths, and change them: `mods/MyMod/meshes/chars/common/a_slayer.csv` (Buffy's
+   attacks: damage, range, where they hit, combos), `mods/MyMod/meshes/chars/slayer/buffyslayer.msh` (a model), and so on.
+3. Start the game. The log (`logs/buffy.log`) names each mod with its number of files, and each pak served with mod files in it.
+
+A mod's file replaces that resource in every pak that has it. `mods/MyMod/disc/<path>` replaces a whole file of the disc instead
+(`disc/interfc/credits.txt`, or a whole pak). Mods are read in name order and the later one wins where two have the same file; a
+folder whose name starts with `_` is left out, so renaming `MyMod` to `_MyMod` turns it off. A file at the top of a mod's folder (a
+readme) is not read. For textures, a texture pack (above) is the simpler way: it takes PNGs at any size.
+
+The paks are rebuilt in memory as the game opens them (`src/game/mods.cpp`); `tools/check_mods.sh [file.pak ...]` checks the
+rebuild over a made up pak and any real ones given.
+
 ### For testing
 
 `SCRIPT=<file>` presses buttons on a virtual controller (see `sdk/host/script_pad.cpp`), `FPS=N` overrides the 60 frames a second,

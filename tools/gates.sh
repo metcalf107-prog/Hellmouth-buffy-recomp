@@ -83,6 +83,7 @@ counted "hud place" "$LOGS/check-hud-place.log" 'bash tools/check_hud_place.sh'
 counted "sound groups" "$LOGS/check-sound-groups.log" 'bash tools/check_sound_groups.sh'
 counted "levels" "$LOGS/check-levels.log" 'bash tools/check_levels.sh'
 counted "secret assist" "$LOGS/check-secret-assist.log" 'bash tools/check_secret_assist.sh'
+counted "mods" "$LOGS/check-mods.log" 'bash tools/check_mods.sh'
 
 if [ "$WIN" = 1 ]; then
     run "win build" "$LOGS/win-build.log" \
