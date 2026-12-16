@@ -1,6 +1,7 @@
 #include "app/app.h"
 
 #include "game/extras.h"
+#include "game/mods.h"
 #include "game/rewind.h"
 #include "game/secrets.h"
 #include "game/sound_groups.h"
@@ -13,6 +14,7 @@ void GameInit() {
     extras::Init();
     snapback::Init();  // after the settings are read: whether the rewind bookkeeping runs at all
     sound_groups::Init();  // the sound sliders' gains go to the mixer
+    mods::Init();          // the player's mods, served as the game opens its files
 }
 
 // an achievement counted by a running total (ach::Add, ach::Count; game/achievements.cpp): the in-game menu's Achievements page shows the total over the
